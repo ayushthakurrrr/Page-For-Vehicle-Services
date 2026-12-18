@@ -1,21 +1,33 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-display: "Barlow Condensed", Impact, system-ui, sans-serif;
+  --font-sans: "Public Sans", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-asphalt: #111315;
+  --color-tarmac: #1a1d22;
+  --color-concrete: #f1ede4;
+  --color-chalk: #fcfbf8;
+  --color-highway-yellow: #f5b700;
+  --color-signal-red: #e1251b;
+  --color-exit-green: #006b54;
 }
 
 @layer base {
   html,
   body {
     font-family: var(--font-sans);
-    color: #0F172A;
-    background-color: #FFFFFF;
+    color: #111315;
+    background-color: #f1ede4;
     overflow-x: clip;
   }
 
-  h1, h2, h3, h4, .font-display {
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
     font-family: var(--font-display);
   }
 
@@ -24,11 +36,190 @@
   }
 }
 
+/* Tactile Road-Sign & Poster Card System */
+.road-card {
+  border: 2px solid #111315;
+  box-shadow: 5px 5px 0 #111315;
+  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 160ms ease,
+    background-color 160ms ease;
+}
+
+.road-card-interactive:hover {
+  transform: translate3d(-2px, -2px, 0);
+  box-shadow: 7px 7px 0 #111315;
+}
+
+.road-card-interactive:active {
+  transform: translate3d(2px, 2px, 0);
+  box-shadow: 2px 2px 0 #111315;
+}
+
+.road-card-dark {
+  border: 2px solid #2c313b;
+  box-shadow: 5px 5px 0 #070809;
+  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 160ms ease;
+}
+
+.road-card-dark-interactive:hover {
+  border-color: #f5b700;
+  transform: translate3d(-2px, -2px, 0);
+  box-shadow: 7px 7px 0 #f5b700;
+}
+
+/* Tactile Highway Action Buttons */
+.btn-highway {
+  border: 2px solid #111315;
+  box-shadow: 4px 4px 0 #111315;
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 140ms ease;
+}
+
+.btn-highway:hover {
+  transform: translate3d(-1px, -1px, 0);
+  box-shadow: 5px 5px 0 #111315;
+}
+
+.btn-highway:active {
+  transform: translate3d(3px, 3px, 0);
+  box-shadow: 1px 1px 0 #111315;
+}
+
+.btn-highway-dark {
+  border: 2px solid #111315;
+  box-shadow: 4px 4px 0 #f5b700;
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 140ms ease;
+}
+
+.btn-highway-dark:hover {
+  transform: translate3d(-1px, -1px, 0);
+  box-shadow: 6px 6px 0 #f5b700;
+}
+
+.btn-highway-dark:active {
+  transform: translate3d(3px, 3px, 0);
+  box-shadow: 1px 1px 0 #f5b700;
+}
+
+.btn-highway-ghost {
+  border: 2px solid #ffffff;
+  box-shadow: 4px 4px 0 rgba(255, 255, 255, 0.25);
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 140ms ease,
+    color 140ms ease;
+}
+
+.btn-highway-ghost:hover {
+  background-color: #ffffff;
+  color: #111315;
+  transform: translate3d(-1px, -1px, 0);
+  box-shadow: 5px 5px 0 #f5b700;
+}
+
+/* Authentic Highway Textures & Dividers */
+.asphalt-surface {
+  background-color: #111315;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 0);
+  background-size: 16px 16px;
+}
+
+.concrete-surface {
+  background-color: #f1ede4;
+  background-image: radial-gradient(rgba(17, 19, 21, 0.045) 1px, transparent 0);
+  background-size: 18px 18px;
+}
+
+.road-centerline-bar {
+  height: 12px;
+  background-color: #111315;
+  background-image: repeating-linear-gradient(
+    90deg,
+    #f5b700 0px,
+    #f5b700 34px,
+    transparent 34px,
+    transparent 58px
+  );
+  background-size: 58px 4px;
+  background-repeat: repeat-x;
+  background-position: center;
+}
+
+.pit-lane-stripes {
+  height: 10px;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    #f5b700,
+    #f5b700 12px,
+    #111315 12px,
+    #111315 24px
+  );
+}
+
+.highway-red-yellow-divider {
+  height: 12px;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    #e1251b,
+    #e1251b 14px,
+    #f5b700 14px,
+    #f5b700 28px
+  );
+}
+
+/* Infinite Smooth Highway Ticker */
+@keyframes highway-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.highway-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: highway-scroll 30s linear infinite;
+}
+
+.highway-marquee:hover .highway-marquee-track {
+  animation-play-state: paused;
+}
+
+/* Coupon Perforation Cutouts */
+.ticket-notch-left,
+.ticket-notch-right {
+  position: absolute;
+  top: 50%;
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background-color: #f5b700;
+  border: 2px solid #111315;
+  transform: translateY(-50%);
+}
+
+.ticket-notch-left {
+  left: -13px;
+}
+
+.ticket-notch-right {
+  right: -13px;
+}
+
+/* Smooth GPU-composited Section Reveals */
 .reveal-section {
   opacity: 0;
-  transform: translate3d(0, 14px, 0);
-  transition: opacity 320ms cubic-bezier(0.16, 1, 0.3, 1),
-    transform 320ms cubic-bezier(0.16, 1, 0.3, 1);
+  transform: translate3d(0, 18px, 0);
+  transition: opacity 380ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 380ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .reveal-section.is-visible {
@@ -40,12 +231,17 @@
   html {
     scroll-behavior: auto;
   }
+  .highway-marquee-track {
+    animation: none;
+  }
   .reveal-section {
     opacity: 1;
     transform: none;
     transition: none;
   }
-  *, *::before, *::after {
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;

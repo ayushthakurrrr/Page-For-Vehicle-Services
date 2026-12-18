@@ -3,39 +3,39 @@ import { CUSTOMER_REVIEWS, SHOP_INFO } from '../data/shopData';
 
 export function ReviewsSection() {
   return (
-    <section id="reviews" className="border-b border-slate-200 bg-[#F8FAFC] py-14 sm:py-20">
+    <section id="reviews" className="concrete-surface py-16 sm:py-22">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col justify-between gap-6 border-b border-slate-200 pb-8 md:flex-row md:items-end">
+        <div className="flex flex-col justify-between gap-6 border-b-2 border-[#111315] pb-8 md:flex-row md:items-end">
           <div className="max-w-2xl">
-            <p className="text-sm font-semibold text-[#DC2626]">
+            <p className="font-mono text-xs font-bold tracking-wider text-[#E1251B] uppercase">
               Verified Local Drivers
             </p>
             <h2
-              className="mt-2 font-display text-3xl font-extrabold tracking-tight text-[#0F172A] sm:text-4xl"
-              style={{ textWrap: 'balance' }}
+              className="mt-2 font-display text-4xl font-black tracking-tight text-[#111315] uppercase sm:text-5xl"
+              style={{ textWrap: 'balance', lineHeight: 0.96 }}
             >
               Trusted by Drivers Across {SHOP_INFO.reviewedAreasHeadline}
             </h2>
           </div>
 
-          <div className="flex flex-col items-start md:items-end">
+          <div className="road-card inline-flex flex-col items-start rounded-sm bg-[#111315] px-5 py-3 text-white md:items-end">
             <div
-              className="flex items-center gap-1.5"
+              className="flex items-center gap-1"
               aria-label={`${SHOP_INFO.ratingScore} out of 5 stars`}
             >
               {Array.from({ length: 5 }).map((_, index) => (
                 <Star
                   key={index}
-                  className="h-5 w-5 fill-amber-400 text-amber-400"
+                  className="h-5 w-5 fill-[#F5B700] text-[#F5B700]"
                   aria-hidden="true"
                 />
               ))}
-              <span className="ml-1.5 font-display text-xl font-extrabold text-[#0F172A] tabular-nums">
+              <span className="ml-2 font-display text-2xl font-black text-white tabular-nums">
                 {SHOP_INFO.ratingScore} / 5.0
               </span>
             </div>
-            <p className="mt-1 text-sm text-slate-600 tabular-nums">
-              Based on {SHOP_INFO.exactReviewCount} verified Google reviews
+            <p className="mt-0.5 font-mono text-xs text-stone-300 tabular-nums">
+              {SHOP_INFO.exactReviewCount} verified Google reviews
             </p>
           </div>
         </div>
@@ -44,7 +44,7 @@ export function ReviewsSection() {
           {CUSTOMER_REVIEWS.map((review) => (
             <article
               key={review.id}
-              className="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-6 sm:p-7"
+              className="road-card road-card-interactive flex flex-col justify-between rounded-md bg-[#FCFBF8] p-6 sm:p-7"
             >
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-2">
@@ -55,36 +55,36 @@ export function ReviewsSection() {
                     {Array.from({ length: review.rating }).map((_, idx) => (
                       <Star
                         key={idx}
-                        className="h-4 w-4 fill-amber-400 text-amber-400"
+                        className="h-4 w-4 fill-[#F5B700] text-[#F5B700]"
                         aria-hidden="true"
                       />
                     ))}
                   </div>
-                  <span className="text-xs font-medium text-slate-500">
-                    Google Review · {review.dateLabel}
+                  <span className="font-mono text-xs font-medium text-stone-500">
+                    Google · {review.dateLabel}
                   </span>
                 </div>
 
-                <p className="mt-4 text-sm font-semibold text-[#DC2626]">
+                <p className="mt-4 font-display text-lg font-extrabold tracking-wide text-[#E1251B] uppercase">
                   {review.servicePerformed}
                 </p>
 
-                <blockquote className="mt-2.5 text-base leading-relaxed text-slate-700">
+                <blockquote className="mt-2 text-base leading-relaxed text-stone-800">
                   “{review.quote}”
                 </blockquote>
               </div>
 
-              <footer className="mt-6 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-4 text-sm">
+              <footer className="mt-6 flex flex-wrap items-center justify-between gap-2 border-t-2 border-dashed border-stone-300 pt-4 text-sm">
                 <div>
-                  <span className="font-display font-bold text-[#0F172A]">
+                  <span className="font-display text-lg font-black text-[#111315] uppercase">
                     {review.author}
                   </span>
-                  <span className="mx-2 text-slate-300" aria-hidden="true">
+                  <span className="mx-2 text-stone-400" aria-hidden="true">
                     ·
                   </span>
-                  <span className="text-slate-600">{review.neighborhood}</span>
+                  <span className="font-medium text-stone-600">{review.neighborhood}</span>
                 </div>
-                <span className="text-xs font-medium text-slate-500 tabular-nums">
+                <span className="font-mono text-xs font-bold text-[#111315] tabular-nums">
                   {review.vehicle}
                 </span>
               </footer>

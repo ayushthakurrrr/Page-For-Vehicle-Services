@@ -22,28 +22,30 @@ export function VehiclesSection({ onSelectMake }: VehiclesSectionProps) {
       : VEHICLE_MAKES.filter((make) => make.origin === selectedOrigin);
 
   return (
-    <section id="vehicles" className="border-b border-slate-200 bg-[#F8FAFC] py-14 sm:py-16">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+    <section id="vehicles" className="asphalt-surface text-white">
+      <div className="road-centerline-bar" aria-hidden="true" />
+
+      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+        <div className="flex flex-col justify-between gap-6 border-b-2 border-[#2C313B] pb-8 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
-            <p className="text-sm font-semibold text-[#DC2626]">
+            <p className="font-mono text-xs font-bold tracking-wider text-[#F5B700] uppercase">
               Domestic · Asian · European
             </p>
             <h2
-              className="mt-2 font-display text-2xl font-extrabold tracking-tight text-[#0F172A] sm:text-3xl"
-              style={{ textWrap: 'balance' }}
+              className="mt-2 font-display text-4xl font-black tracking-tight text-white uppercase sm:text-5xl"
+              style={{ textWrap: 'balance', lineHeight: 0.98 }}
             >
-              Vehicles We Service Every Day
+              Every Badge on the Road
             </h2>
-            <p className="mt-2 text-base text-slate-600">
-              Factory-grade diagnostic software, OEM replacement parts, and certified experience across trucks, SUVs, sedans, and hybrids.
+            <p className="mt-3 text-base text-stone-300">
+              Click any make below to jump straight into a custom service quote—OEM tooling and certified techs for sedans, crossovers, trucks, and European imports.
             </p>
           </div>
 
           <div
             role="tablist"
             aria-label="Filter vehicle makes by origin"
-            className="inline-flex flex-wrap items-center gap-1 self-start rounded-lg border border-slate-200 bg-white p-1 lg:self-end"
+            className="inline-flex flex-wrap items-center gap-1.5 self-start rounded-sm border-2 border-[#2C313B] bg-[#1A1D22] p-1.5 lg:self-end"
           >
             {ORIGIN_TABS.map((tab) => {
               const active = selectedOrigin === tab.id;
@@ -54,10 +56,10 @@ export function VehiclesSection({ onSelectMake }: VehiclesSectionProps) {
                   role="tab"
                   aria-selected={active}
                   onClick={() => setSelectedOrigin(tab.id)}
-                  className={`min-h-[38px] cursor-pointer rounded-md px-3.5 py-1.5 text-sm font-medium transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#DC2626] ${
+                  className={`min-h-[38px] cursor-pointer rounded-sm px-3.5 py-1.5 font-display text-base font-extrabold tracking-wide uppercase transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F5B700] ${
                     active
-                      ? 'bg-[#0F172A] text-white'
-                      : 'text-slate-600 hover:bg-slate-50 hover:text-[#0F172A]'
+                      ? 'bg-[#F5B700] text-[#111315]'
+                      : 'text-stone-300 hover:bg-[#2C313B] hover:text-white'
                   }`}
                 >
                   {tab.label}
@@ -67,30 +69,32 @@ export function VehiclesSection({ onSelectMake }: VehiclesSectionProps) {
           </div>
         </div>
 
-        <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">
+        <div className="mt-9 grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4">
           {visibleMakes.map((make) => (
             <button
               key={make.name}
               type="button"
               onClick={() => onSelectMake(make.name)}
-              className="group flex min-h-[76px] cursor-pointer flex-col justify-between rounded-lg border border-slate-200 bg-white p-4 text-left transition-colors duration-150 hover:border-slate-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#DC2626]"
+              className="road-card-dark road-card-dark-interactive group flex min-h-[82px] cursor-pointer flex-col justify-between rounded-sm bg-[#1A1D22] p-4 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F5B700]"
             >
               <div className="flex items-center justify-between gap-2">
-                <span className="font-display text-base font-bold text-[#0F172A] group-hover:text-[#DC2626]">
+                <span className="font-display text-2xl font-black tracking-tight text-white uppercase group-hover:text-[#F5B700]">
                   {make.name}
                 </span>
                 <Car
-                  className="h-4 w-4 shrink-0 text-slate-400 transition-colors group-hover:text-[#DC2626]"
+                  className="h-4 w-4 shrink-0 text-stone-500 transition-colors group-hover:text-[#F5B700]"
                   aria-hidden="true"
                 />
               </div>
-              <span className="mt-1.5 text-xs text-slate-500">
+              <span className="mt-1.5 font-mono text-[11px] text-stone-400 group-hover:text-stone-200">
                 {make.specialtyNote}
               </span>
             </button>
           ))}
         </div>
       </div>
+
+      <div className="pit-lane-stripes" aria-hidden="true" />
     </section>
   );
 }

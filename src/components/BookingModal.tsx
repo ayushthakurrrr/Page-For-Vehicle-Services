@@ -174,21 +174,21 @@ export function BookingModal({ isOpen, prefill, onClose }: BookingModalProps) {
       role="dialog"
       aria-modal="true"
       aria-labelledby="booking-modal-title"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#0F172A]/75 p-4 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#111315]/75 p-4 backdrop-blur-xs"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-xl border border-slate-200 bg-white shadow-2xl">
+      <div className="max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-md border-2 border-[#111315] bg-[#FCFBF8] shadow-[8px_8px_0_#F5B700]">
         {/* Modal Header */}
-        <div className="flex items-start justify-between gap-4 border-b border-slate-200 bg-[#F8FAFC] px-6 py-5">
+        <div className="flex items-start justify-between gap-4 border-b-2 border-[#111315] bg-[#111315] px-6 py-5 text-white">
           <div>
-            <p className="text-xs font-semibold text-[#DC2626]">
+            <p className="font-mono text-xs font-bold text-[#F5B700] uppercase">
               {SHOP_INFO.name} · {SHOP_INFO.cityState}
             </p>
             <h2
               id="booking-modal-title"
-              className="mt-1 font-display text-xl font-extrabold tracking-tight text-[#0F172A] sm:text-2xl"
+              className="mt-1 font-display text-2xl font-black tracking-tight text-white uppercase sm:text-3xl"
             >
               {submittedRef
                 ? 'Appointment Request Confirmed'
@@ -199,7 +199,7 @@ export function BookingModal({ isOpen, prefill, onClose }: BookingModalProps) {
             type="button"
             onClick={onClose}
             aria-label="Close appointment scheduler"
-            className="inline-flex min-h-[40px] min-w-[40px] cursor-pointer items-center justify-center rounded-md border border-slate-200 bg-white text-slate-600 transition-colors hover:bg-slate-100 hover:text-[#0F172A]"
+            className="inline-flex min-h-[40px] min-w-[40px] cursor-pointer items-center justify-center rounded-sm border-2 border-[#2C313B] bg-[#1A1D22] text-white transition-colors hover:border-[#F5B700] hover:text-[#F5B700]"
           >
             <X className="h-5 w-5" />
           </button>
@@ -227,16 +227,16 @@ export function BookingModal({ isOpen, prefill, onClose }: BookingModalProps) {
               </div>
             </div>
 
-            <dl className="mt-6 grid grid-cols-1 gap-4 rounded-xl border border-slate-200 bg-[#F8FAFC] p-5 text-sm sm:grid-cols-2">
+            <dl className="mt-6 grid grid-cols-1 gap-4 rounded-xl border border-slate-200 bg-[#F1EDE4] p-5 text-sm sm:grid-cols-2">
               <div>
                 <dt className="text-xs font-medium text-slate-500">Vehicle</dt>
-                <dd className="mt-1 font-semibold text-[#0F172A] tabular-nums">
+                <dd className="mt-1 font-semibold text-[#111315] tabular-nums">
                   {vehicleDisplay}
                 </dd>
               </div>
               <div>
                 <dt className="text-xs font-medium text-slate-500">Services Selected</dt>
-                <dd className="mt-1 font-semibold text-[#0F172A]">
+                <dd className="mt-1 font-semibold text-[#111315]">
                   {formData.servicesNeeded.join(', ')}
                 </dd>
               </div>
@@ -244,13 +244,13 @@ export function BookingModal({ isOpen, prefill, onClose }: BookingModalProps) {
                 <dt className="text-xs font-medium text-slate-500">
                   Preferred Date &amp; Time Slot
                 </dt>
-                <dd className="mt-1 font-semibold text-[#0F172A] tabular-nums">
+                <dd className="mt-1 font-semibold text-[#111315] tabular-nums">
                   {formData.preferredDate} · {formData.timeSlot}
                 </dd>
               </div>
               <div>
                 <dt className="text-xs font-medium text-slate-500">Visit Preference</dt>
-                <dd className="mt-1 font-semibold text-[#0F172A]">
+                <dd className="mt-1 font-semibold text-[#111315]">
                   {formData.attendanceOption}
                 </dd>
               </div>
@@ -264,7 +264,7 @@ export function BookingModal({ isOpen, prefill, onClose }: BookingModalProps) {
 
             <p className="mt-5 text-sm leading-relaxed text-slate-600">
               Our service desk on {SHOP_INFO.street} will text or call{' '}
-              <span className="font-semibold text-[#0F172A] tabular-nums">
+              <span className="font-semibold text-[#111315] tabular-nums">
                 {formData.phone}
               </span>{' '}
               within 20 minutes during business hours to finalize your bay assignment and confirm your written estimate.
@@ -273,15 +273,15 @@ export function BookingModal({ isOpen, prefill, onClose }: BookingModalProps) {
             <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 pt-5">
               <a
                 href={SHOP_INFO.phoneHref}
-                className="inline-flex items-center gap-2 text-sm font-semibold text-[#0F172A] hover:text-[#DC2626] tabular-nums"
+                className="inline-flex items-center gap-2 text-sm font-semibold text-[#111315] hover:text-[#E1251B] tabular-nums"
               >
-                <Phone className="h-4 w-4 text-[#DC2626]" aria-hidden="true" />
+                <Phone className="h-4 w-4 text-[#E1251B]" aria-hidden="true" />
                 <span>Questions? Call {SHOP_INFO.phoneDisplay}</span>
               </a>
               <button
                 type="button"
                 onClick={onClose}
-                className="min-h-[42px] cursor-pointer rounded-md bg-[#0F172A] px-5 py-2 text-sm font-semibold text-white transition-colors hover:bg-slate-800"
+                className="min-h-[42px] cursor-pointer rounded-md bg-[#111315] px-5 py-2 text-sm font-semibold text-white transition-colors hover:bg-slate-800"
               >
                 Done
               </button>
@@ -291,7 +291,7 @@ export function BookingModal({ isOpen, prefill, onClose }: BookingModalProps) {
           <form onSubmit={handleSubmit} noValidate className="space-y-6 p-6 sm:p-8">
             {/* 1. Vehicle Year, Make, and Model */}
             <div>
-              <p className="font-display text-sm font-bold text-[#0F172A]">
+              <p className="font-display text-sm font-bold text-[#111315]">
                 1. Vehicle Year, Make &amp; Model
               </p>
               <div className="mt-2.5 grid grid-cols-1 gap-3 sm:grid-cols-3">
@@ -308,7 +308,7 @@ export function BookingModal({ isOpen, prefill, onClose }: BookingModalProps) {
                     onChange={(e) =>
                       setFormData({ ...formData, vehicleYear: e.target.value })
                     }
-                    className="mt-1 block w-full rounded-md border border-slate-300 bg-white px-3 py-2.5 text-sm text-[#0F172A] tabular-nums focus:border-[#0F172A] focus:outline-none"
+                    className="mt-1 block w-full rounded-md border-2 border-[#111315] bg-white px-3 py-2.5 text-sm text-[#111315] tabular-nums focus:border-[#111315] focus:outline-none"
                   >
                     {VEHICLE_YEARS.map((yr) => (
                       <option key={yr} value={yr}>
@@ -317,7 +317,7 @@ export function BookingModal({ isOpen, prefill, onClose }: BookingModalProps) {
                     ))}
                   </select>
                   {errors.vehicleYear && (
-                    <p className="mt-1 text-xs font-medium text-[#DC2626]">
+                    <p className="mt-1 text-xs font-medium text-[#E1251B]">
                       {errors.vehicleYear}
                     </p>
                   )}
@@ -339,7 +339,7 @@ export function BookingModal({ isOpen, prefill, onClose }: BookingModalProps) {
                       setFormData({ ...formData, vehicleMake: e.target.value })
                     }
                     placeholder="Honda"
-                    className="mt-1 block w-full rounded-md border border-slate-300 bg-white px-3 py-2.5 text-sm text-[#0F172A] placeholder:text-slate-400 focus:border-[#0F172A] focus:outline-none"
+                    className="mt-1 block w-full rounded-md border-2 border-[#111315] bg-white px-3 py-2.5 text-sm text-[#111315] placeholder:text-slate-400 focus:border-[#111315] focus:outline-none"
                   />
                   <datalist id="buckeye-vehicle-makes">
                     {VEHICLE_MAKES.map((m) => (
@@ -347,7 +347,7 @@ export function BookingModal({ isOpen, prefill, onClose }: BookingModalProps) {
                     ))}
                   </datalist>
                   {errors.vehicleMake && (
-                    <p className="mt-1 text-xs font-medium text-[#DC2626]">
+                    <p className="mt-1 text-xs font-medium text-[#E1251B]">
                       {errors.vehicleMake}
                     </p>
                   )}
@@ -368,10 +368,10 @@ export function BookingModal({ isOpen, prefill, onClose }: BookingModalProps) {
                       setFormData({ ...formData, vehicleModel: e.target.value })
                     }
                     placeholder="CR-V"
-                    className="mt-1 block w-full rounded-md border border-slate-300 bg-white px-3 py-2.5 text-sm text-[#0F172A] placeholder:text-slate-400 focus:border-[#0F172A] focus:outline-none"
+                    className="mt-1 block w-full rounded-md border-2 border-[#111315] bg-white px-3 py-2.5 text-sm text-[#111315] placeholder:text-slate-400 focus:border-[#111315] focus:outline-none"
                   />
                   {errors.vehicleModel && (
-                    <p className="mt-1 text-xs font-medium text-[#DC2626]">
+                    <p className="mt-1 text-xs font-medium text-[#E1251B]">
                       {errors.vehicleModel}
                     </p>
                   )}
@@ -382,7 +382,7 @@ export function BookingModal({ isOpen, prefill, onClose }: BookingModalProps) {
             {/* 2. Service Needed (Checkboxes) */}
             <div>
               <div className="flex items-center justify-between gap-2">
-                <p className="font-display text-sm font-bold text-[#0F172A]">
+                <p className="font-display text-sm font-bold text-[#111315]">
                   2. Service Needed *
                 </p>
                 <span className="text-xs text-slate-500">Select all that apply</span>
@@ -396,8 +396,8 @@ export function BookingModal({ isOpen, prefill, onClose }: BookingModalProps) {
                       key={service}
                       className={`flex min-h-[44px] cursor-pointer items-center gap-2.5 rounded-lg border px-3 py-2 text-sm font-medium transition-colors duration-150 ${
                         checked
-                          ? 'border-[#0F172A] bg-[#0F172A] text-white'
-                          : 'border-slate-200 bg-[#F8FAFC] text-[#0F172A] hover:border-slate-400'
+                          ? 'border-[#111315] bg-[#111315] text-white'
+                          : 'border-slate-200 bg-[#F1EDE4] text-[#111315] hover:border-slate-400'
                       }`}
                     >
                       <input
@@ -410,7 +410,7 @@ export function BookingModal({ isOpen, prefill, onClose }: BookingModalProps) {
                         aria-hidden="true"
                         className={`flex h-4 w-4 shrink-0 items-center justify-center rounded border ${
                           checked
-                            ? 'border-[#DC2626] bg-[#DC2626] text-white'
+                            ? 'border-[#E1251B] bg-[#E1251B] text-white'
                             : 'border-slate-400 bg-white'
                         }`}
                       >
@@ -422,7 +422,7 @@ export function BookingModal({ isOpen, prefill, onClose }: BookingModalProps) {
                 })}
               </div>
               {errors.servicesNeeded && (
-                <p className="mt-1.5 text-xs font-medium text-[#DC2626]">
+                <p className="mt-1.5 text-xs font-medium text-[#E1251B]">
                   {errors.servicesNeeded}
                 </p>
               )}
@@ -430,7 +430,7 @@ export function BookingModal({ isOpen, prefill, onClose }: BookingModalProps) {
 
             {/* 3. Preferred Date & Time Slot */}
             <div>
-              <p className="font-display text-sm font-bold text-[#0F172A]">
+              <p className="font-display text-sm font-bold text-[#111315]">
                 3. Preferred Date &amp; Time Slot
               </p>
 
@@ -449,10 +449,10 @@ export function BookingModal({ isOpen, prefill, onClose }: BookingModalProps) {
                     onChange={(e) =>
                       setFormData({ ...formData, preferredDate: e.target.value })
                     }
-                    className="mt-1 block w-full rounded-md border border-slate-300 bg-white px-3 py-2.5 text-sm text-[#0F172A] tabular-nums focus:border-[#0F172A] focus:outline-none"
+                    className="mt-1 block w-full rounded-md border-2 border-[#111315] bg-white px-3 py-2.5 text-sm text-[#111315] tabular-nums focus:border-[#111315] focus:outline-none"
                   />
                   {errors.preferredDate && (
-                    <p className="mt-1 text-xs font-medium text-[#DC2626]">
+                    <p className="mt-1 text-xs font-medium text-[#E1251B]">
                       {errors.preferredDate}
                     </p>
                   )}
@@ -465,7 +465,7 @@ export function BookingModal({ isOpen, prefill, onClose }: BookingModalProps) {
                   <div
                     role="radiogroup"
                     aria-label="Preferred time slot"
-                    className="mt-1 grid grid-cols-3 gap-2"
+                    className="mt-1 grid grid-cols-1 gap-2 sm:grid-cols-3"
                   >
                     {TIME_SLOTS.map((slot) => {
                       const active = formData.timeSlot === slot.id;
@@ -478,8 +478,8 @@ export function BookingModal({ isOpen, prefill, onClose }: BookingModalProps) {
                           onClick={() => setFormData({ ...formData, timeSlot: slot.id })}
                           className={`flex min-h-[44px] cursor-pointer flex-col items-start justify-center rounded-md border px-2.5 py-1.5 text-left transition-colors ${
                             active
-                              ? 'border-[#0F172A] bg-[#0F172A] text-white'
-                              : 'border-slate-300 bg-white text-[#0F172A] hover:border-slate-400'
+                              ? 'border-[#111315] bg-[#111315] text-white'
+                              : 'border-[#111315] bg-white text-[#111315] hover:border-slate-400'
                           }`}
                         >
                           <span className="text-xs font-semibold leading-tight">
@@ -502,7 +502,7 @@ export function BookingModal({ isOpen, prefill, onClose }: BookingModalProps) {
 
             {/* 4. Wait at Shop vs Drop-Off / Need Shuttle */}
             <div>
-              <p className="font-display text-sm font-bold text-[#0F172A]">
+              <p className="font-display text-sm font-bold text-[#111315]">
                 4. Visit Preference
               </p>
               <div
@@ -523,8 +523,8 @@ export function BookingModal({ isOpen, prefill, onClose }: BookingModalProps) {
                       }
                       className={`flex min-h-[52px] cursor-pointer items-center justify-between rounded-lg border px-4 py-2.5 text-left transition-colors ${
                         active
-                          ? 'border-[#DC2626] bg-red-50/70 text-[#0F172A] ring-1 ring-[#DC2626]'
-                          : 'border-slate-200 bg-[#F8FAFC] text-[#0F172A] hover:border-slate-400'
+                          ? 'border-[#E1251B] bg-red-50/70 text-[#111315] ring-1 ring-[#E1251B]'
+                          : 'border-slate-200 bg-[#F1EDE4] text-[#111315] hover:border-slate-400'
                       }`}
                     >
                       <div>
@@ -535,7 +535,7 @@ export function BookingModal({ isOpen, prefill, onClose }: BookingModalProps) {
                         aria-hidden="true"
                         className={`h-4 w-4 shrink-0 rounded-full border-2 ${
                           active
-                            ? 'border-[#DC2626] bg-[#DC2626]'
+                            ? 'border-[#E1251B] bg-[#E1251B]'
                             : 'border-slate-400 bg-white'
                         }`}
                       />
@@ -547,7 +547,7 @@ export function BookingModal({ isOpen, prefill, onClose }: BookingModalProps) {
 
             {/* 5. Contact Information */}
             <div>
-              <p className="font-display text-sm font-bold text-[#0F172A]">
+              <p className="font-display text-sm font-bold text-[#111315]">
                 5. Your Contact Info
               </p>
               <div className="mt-2.5 grid grid-cols-1 gap-3 sm:grid-cols-3">
@@ -564,10 +564,10 @@ export function BookingModal({ isOpen, prefill, onClose }: BookingModalProps) {
                     value={formData.fullName}
                     onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
                     placeholder="Jordan Miller"
-                    className="mt-1 block w-full rounded-md border border-slate-300 bg-white px-3 py-2.5 text-sm text-[#0F172A] placeholder:text-slate-400 focus:border-[#0F172A] focus:outline-none"
+                    className="mt-1 block w-full rounded-md border-2 border-[#111315] bg-white px-3 py-2.5 text-sm text-[#111315] placeholder:text-slate-400 focus:border-[#111315] focus:outline-none"
                   />
                   {errors.fullName && (
-                    <p className="mt-1 text-xs font-medium text-[#DC2626]">
+                    <p className="mt-1 text-xs font-medium text-[#E1251B]">
                       {errors.fullName}
                     </p>
                   )}
@@ -586,10 +586,10 @@ export function BookingModal({ isOpen, prefill, onClose }: BookingModalProps) {
                     value={formData.phone}
                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                     placeholder="(614) 555-0142"
-                    className="mt-1 block w-full rounded-md border border-slate-300 bg-white px-3 py-2.5 text-sm text-[#0F172A] tabular-nums placeholder:text-slate-400 focus:border-[#0F172A] focus:outline-none"
+                    className="mt-1 block w-full rounded-md border-2 border-[#111315] bg-white px-3 py-2.5 text-sm text-[#111315] tabular-nums placeholder:text-slate-400 focus:border-[#111315] focus:outline-none"
                   />
                   {errors.phone && (
-                    <p className="mt-1 text-xs font-medium text-[#DC2626]">{errors.phone}</p>
+                    <p className="mt-1 text-xs font-medium text-[#E1251B]">{errors.phone}</p>
                   )}
                 </div>
 
@@ -606,10 +606,10 @@ export function BookingModal({ isOpen, prefill, onClose }: BookingModalProps) {
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                     placeholder="jordan@example.com"
-                    className="mt-1 block w-full rounded-md border border-slate-300 bg-white px-3 py-2.5 text-sm text-[#0F172A] placeholder:text-slate-400 focus:border-[#0F172A] focus:outline-none"
+                    className="mt-1 block w-full rounded-md border-2 border-[#111315] bg-white px-3 py-2.5 text-sm text-[#111315] placeholder:text-slate-400 focus:border-[#111315] focus:outline-none"
                   />
                   {errors.email && (
-                    <p className="mt-1 text-xs font-medium text-[#DC2626]">{errors.email}</p>
+                    <p className="mt-1 text-xs font-medium text-[#E1251B]">{errors.email}</p>
                   )}
                 </div>
               </div>
@@ -629,21 +629,21 @@ export function BookingModal({ isOpen, prefill, onClose }: BookingModalProps) {
                 value={formData.notes}
                 onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
                 placeholder="Any noises, warning lights, or estimate details..."
-                className="mt-1 block w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-[#0F172A] placeholder:text-slate-400 focus:border-[#0F172A] focus:outline-none"
+                className="mt-1 block w-full rounded-md border-2 border-[#111315] bg-white px-3 py-2 text-sm text-[#111315] placeholder:text-slate-400 focus:border-[#111315] focus:outline-none"
               />
             </div>
 
             <div className="flex flex-col justify-between gap-4 border-t border-slate-200 pt-5 sm:flex-row sm:items-center">
               <div className="flex items-center gap-2 text-xs text-slate-600">
-                <ShieldCheck className="h-4 w-4 shrink-0 text-[#DC2626]" aria-hidden="true" />
+                <ShieldCheck className="h-4 w-4 shrink-0 text-[#E1251B]" aria-hidden="true" />
                 <span>Written estimate before work · 3-Yr / 36k-Mi Warranty</span>
               </div>
 
               <button
                 type="submit"
-                className="inline-flex min-h-[46px] cursor-pointer items-center justify-center gap-2 rounded-md bg-[#DC2626] px-6 py-2.5 text-sm font-semibold text-white transition-colors duration-150 hover:bg-[#B91C1C] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#DC2626]"
+                className="btn-highway inline-flex min-h-[48px] cursor-pointer items-center justify-center gap-2 rounded-sm bg-[#E1251B] px-6 py-2.5 font-display text-xl font-black tracking-wide text-white uppercase hover:bg-[#C61E15] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111315]"
               >
-                <Calendar className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <Calendar className="h-5 w-5 shrink-0" aria-hidden="true" />
                 <span>Confirm Appointment</span>
               </button>
             </div>

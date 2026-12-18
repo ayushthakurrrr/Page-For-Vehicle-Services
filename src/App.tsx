@@ -103,7 +103,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen overflow-x-hidden bg-white text-[#0F172A]">
+    <div className="min-h-screen overflow-x-hidden bg-[#F1EDE4] text-[#111315]">
       <Header onBookClick={openGeneralBooking} />
 
       <main>
