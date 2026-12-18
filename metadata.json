@@ -1,0 +1,6 @@
+{
+  "name": "Buckeye Auto & Tire Care",
+  "description": "Honest, ASE-certified auto repair, tire service, and wheel alignment in Columbus, OH backed by a 3-Year / 36,000-Mile Nationwide Warranty.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
